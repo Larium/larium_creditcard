@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Larium\CreditCard;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class CreditCardDetectorTest extends TestCase
 {
-    /**
-     * @dataProvider creditCardsProvider
-     */
-    public function testDetector($number, $brand)
+    #[DataProvider('creditCardsProvider')]
+    public function testDetector(string $number, string $brand)
     {
         $detector = new CreditCardDetector();
 
@@ -44,7 +43,7 @@ class CreditCardDetectorTest extends TestCase
             $file = new \SplFileObject($f);
             $file->setFlags(\SplFileObject::SKIP_EMPTY);
             while (!$file->eof()) {
-                $line = $file->fgetcsv();
+                $line = $file->fgetcsv(escape: '');
                 if (empty($line)) {
                     continue;
                 }

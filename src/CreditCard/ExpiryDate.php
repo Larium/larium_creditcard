@@ -24,14 +24,14 @@ final class ExpiryDate
      *
      * @var string
      */
-    private $year;
+    private string $year;
 
     /**
      * Expiration month.
      *
      * @var string
      */
-    private $month;
+    private string $month;
 
     /**
      * @param string $month

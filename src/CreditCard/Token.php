@@ -8,22 +8,22 @@ use DateTime;
 
 final class Token
 {
-    private $reference;
+    private string $reference;
 
-    protected $expiryTime;
+    protected ?DateTime $expiryTime = null;
 
-    public function __construct($reference, DateTime $expiryTime = null)
+    public function __construct(string $reference, ?DateTime $expiryTime = null)
     {
         $this->reference  = $reference;
         $this->expiryTime = $expiryTime;
     }
 
-    public function getReference()
+    public function getReference(): string
     {
         return $this->reference;
     }
 
-    public function withExpiryTime(DateTime $expiryTime)
+    public function withExpiryTime(DateTime $expiryTime): self
     {
         $token = clone $this;
         $token->expiryTime = $expiryTime;
@@ -31,13 +31,13 @@ final class Token
         return $token;
     }
 
-    public function isExpired()
+    public function isExpired(): bool
     {
         return $this->expiryTime
             && $this->expiryTime < new DateTime();
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->getReference();
     }

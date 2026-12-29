@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Larium\CreditCard;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class CreditCardValidatorTest extends TestCase
 {
-    /**
-     * @dataProvider cardOptionsProvider
-     */
-    public function testValidation($options, $expected, $errorProperty, $context)
+    #[DataProvider('cardOptionsProvider')]
+    public function testValidation(array $options, bool $expected, ?string $errorProperty, string $context)
     {
         $card = new CreditCard($options);
 
